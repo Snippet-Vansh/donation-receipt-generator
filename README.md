@@ -4,8 +4,8 @@ A free, offline donation receipt generator for small nonprofits, churches, youth
 
 Open the page, enter your organization's details once, and generate print-ready receipts with standard U.S. IRS written acknowledgment and quid pro quo wording. Everything runs in your browser. No data is uploaded, tracked, or stored on a server.
 
-**Live site:** [coreymcd37.github.io/donation-receipt-generator](https://coreymcd37.github.io/donation-receipt-generator/)
-**Pages:** [Generator](https://coreymcd37.github.io/donation-receipt-generator/) · [Contributors](https://coreymcd37.github.io/donation-receipt-generator/contributors.html) · [Contact & Tool Requests](https://coreymcd37.github.io/donation-receipt-generator/contact.html)
+**Live site:** [coreymcdaniel.github.io/donation-receipt-generator](https://coreymcdaniel.github.io/donation-receipt-generator/)
+**Pages:** [Generator](https://coreymcdaniel.github.io/donation-receipt-generator/) · [Contributors](https://coreymcdaniel.github.io/donation-receipt-generator/contributors.html) · [Contact & Tool Requests](https://coreymcdaniel.github.io/donation-receipt-generator/contact.html)
 
 ## Features
 
@@ -19,7 +19,7 @@ Open the page, enter your organization's details once, and generate print-ready 
 
 ## Quick start
 
-1. Open [the live tool](https://coreymcd37.github.io/donation-receipt-generator/) (or open `index.html` locally in any modern browser — no build step required).
+1. Open [the live tool](https://coreymcdaniel.github.io/donation-receipt-generator/) (or open `index.html` locally in any modern browser — no build step required).
 2. Fill in **Organization details** (saved only in your browser's `localStorage`, with a one-click **Clear saved org info** button for shared computers).
 3. Enter a single donation or switch to **CSV batch import** and click **Load sample CSV** to try it out.
 4. Click **Generate receipt(s)**, then **Print / Save as PDF** or **Export receipt log (CSV)**.
@@ -59,15 +59,15 @@ docs/                   Screenshots
 
 We want to grow a small, practical menu of free, privacy-first browser tools for nonprofits and community groups — things like pledge trackers, volunteer hour logs, in-kind donation checklists, or grant calendars.
 
-- **Nonprofits & organizers:** Send your idea through the [Contact & Tool Requests page](https://coreymcd37.github.io/donation-receipt-generator/contact.html) or comment on our [GitHub ideas discussion](https://github.com/coreymcd37/donation-receipt-generator/issues).
-- **Developers:** Pull requests and new tool ideas are always welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Contributors page](https://coreymcd37.github.io/donation-receipt-generator/contributors.html).
+- **Nonprofits & organizers:** Send your idea through the [Contact & Tool Requests page](https://coreymcdaniel.github.io/donation-receipt-generator/contact.html) or comment on our [GitHub ideas discussion](https://github.com/coreymcdaniel/donation-receipt-generator/issues).
+- **Developers:** Pull requests and new tool ideas are always welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Contributors page](https://coreymcdaniel.github.io/donation-receipt-generator/contributors.html).
 
 ## Other useful nonprofit tools
 
-- [Nonprofit Funding & Philanthropy Directory](https://coreymcd37.github.io/philanthropy/) — U.S. and international charity registries, donor guides, Form 990 notes, and tax-deductible giving checklists.
-- [Invoice Lint](https://coreymcd37.github.io/invoice-lint/) — Free browser-based invoice compliance checker.
-- [Property Turnover Checklist](https://coreymcd37.github.io/property-turnover-checklist/) — Offline-ready inspection and repair checklist for community spaces and facilities.
-- [A11y Motion Kit](https://coreymcd37.github.io/a11y-motion-kit/) — Accessible, reduced-motion-safe UI transitions for nonprofit websites.
+- [Nonprofit Funding & Philanthropy Directory](https://coreymcdaniel.github.io/philanthropy/) — U.S. and international charity registries, donor guides, Form 990 notes, and tax-deductible giving checklists.
+- [Invoice Lint](https://coreymcdaniel.github.io/invoice-lint/) — Free browser-based invoice compliance checker.
+- [Property Turnover Checklist](https://coreymcdaniel.github.io/property-turnover-checklist/) — Offline-ready inspection and repair checklist for community spaces and facilities.
+- [A11y Motion Kit](https://coreymcdaniel.github.io/a11y-motion-kit/) — Accessible, reduced-motion-safe UI transitions for nonprofit websites.
 
 ## Privacy
 
@@ -77,7 +77,7 @@ Everything runs in your browser. The app makes no network requests after the pag
 
 This tool is for recordkeeping convenience and is not tax, legal, or financial advice. It follows general U.S. federal rules for written acknowledgments and disclosure statements. Rules can change, and some gifts (vehicles, securities, property over $5,000, donor-advised funds, and others) have extra requirements. Consult a qualified tax advisor for complex gifts, and check current IRS guidance.
 
-For background on donor records, see [Keeping records for tax-deductible giving](https://coreymcd37.github.io/philanthropy/guides/keeping-records-for-tax-deductible-giving.html).
+For background on donor records, see [Keeping records for tax-deductible giving](https://coreymcdaniel.github.io/philanthropy/guides/keeping-records-for-tax-deductible-giving.html).
 
 ## License
 

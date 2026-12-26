@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coreymcd37.github.io/donation-receipt-generator/sitemap.xml
+Sitemap: https://coreymcdaniel.github.io/donation-receipt-generator/sitemap.xml
