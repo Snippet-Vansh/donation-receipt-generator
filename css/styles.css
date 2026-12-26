@@ -443,3 +443,10 @@ a { color: var(--accent); text-underline-offset: 2px; }
   .receipt thead { display: table-header-group; }
   .statement, .receipt thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.receipt-logo {
+  display: block;
+  max-height: 0.8in;
+  max-width: 2.4in;
+  margin-bottom: 0.5rem;
+}
