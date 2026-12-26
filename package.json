@@ -1,0 +1,11 @@
+{
+  "name": "donation-receipt-generator",
+  "version": "1.0.0",
+  "description": "Free, offline donation receipt generator for small nonprofits, churches, youth groups, and booster clubs.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, offline donation receipt generator for small nonprofits, churches, youth groups, and booster clubs. Creates print-ready receipts with standard IRS acknowledgment wording. No data leaves your browser.">
+  <meta name="color-scheme" content="light">
+  <title>Donation Receipt Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4e4a'/%3E%3Cpath d='M9 7h14v18l-3.5-2.5L16 25l-3.5-2.5L9 25z' fill='%23fff'/%3E%3Cpath d='M12 12h8M12 16h8' stroke='%231d4e4a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header no-print">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="7" fill="#1d4e4a"/><path d="M9 7h14v18l-3.5-2.5L16 25l-3.5-2.5L9 25z" fill="#fff"/><path d="M12 12h8M12 16h8" stroke="#1d4e4a" stroke-width="2" stroke-linecap="round"/></svg>
+        <div>
+          <p class="brand-name">Donation Receipt Generator</p>
+          <p class="brand-tag">Print-ready receipts for small nonprofits, churches, youth groups, and booster clubs</p>
+        </div>
+      </div>
+      <p class="privacy-pill"><span aria-hidden="true">&#9679;</span> Works offline. Nothing leaves this browser.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript>
+      <p class="alert alert-error">This tool needs JavaScript to build receipts. Everything still runs locally in your browser; nothing is uploaded.</p>
+    </noscript>
+
+    <!-- Organization setup -->
+    <section class="panel no-print" aria-labelledby="org-heading">
+      <details id="org-details" open>
+        <summary>
+          <span class="step" aria-hidden="true">1</span>
+          <span id="org-heading" class="panel-title">Organization details</span>
+          <span id="org-summary" class="panel-meta"></span>
+        </summary>
+        <form id="org-form" novalidate>
+          <p class="hint">Saved only in this browser so you don't have to retype it. Use <strong>Clear saved org info</strong> on a shared computer.</p>
+          <div class="grid">
+            <div class="field span-2">
+              <label for="org-name">Organization name <span class="req" aria-hidden="true">*</span></label>
+              <input id="org-name" name="name" type="text" autocomplete="organization" required aria-describedby="org-name-error">
+              <p class="error-text" id="org-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="org-ein">EIN <span class="opt">(optional)</span></label>
+              <input id="org-ein" name="ein" type="text" inputmode="numeric" placeholder="12-3456789" aria-describedby="org-ein-hint">
+              <p class="hint" id="org-ein-hint">Shown on receipts if filled in.</p>
+            </div>
+            <div class="field">
+              <label for="org-status">Tax-exempt status statement</label>
+              <input id="org-status" name="status" type="text" value="A tax-exempt organization under Section 501(c)(3) of the Internal Revenue Code.">
+            </div>
+            <div class="field span-2">
+              <label for="org-address">Mailing address</label>
+              <textarea id="org-address" name="address" rows="2" autocomplete="street-address"></textarea>
+            </div>
+            <div class="field">
+              <label for="org-email">Email</label>
+              <input id="org-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="org-phone">Phone</label>
+              <input id="org-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="org-signer">Signatory name</label>
+              <input id="org-signer" name="signer" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="org-signer-title">Signatory title</label>
+              <input id="org-signer-title" name="signerTitle" type="text" placeholder="Treasurer">
+            </div>
+            <div class="field">
+              <label for="org-prefix">Receipt number prefix</label>
+              <input id="org-prefix" name="prefix" type="text" value="R" maxlength="8" aria-describedby="prefix-hint">
+              <p class="hint" id="prefix-hint">Automatic numbers look like R-2026-0001.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Save organization details</button>
+            <button type="button" class="btn btn-quiet" id="clear-org">Clear saved org info</button>
+            <p class="status" id="org-status-msg" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <!-- Donation input -->
+    <section class="panel no-print" aria-labelledby="gift-heading">
+      <div class="panel-head">
+        <h2 id="gift-heading"><span class="step" aria-hidden="true">2</span> Donation details</h2>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="How to enter donations">
+        <button type="button" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="true">Single receipt</button>
+        <button type="button" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1">CSV batch import</button>
+      </div>
+
+      <!-- Single -->
+      <div role="tabpanel" id="panel-single" aria-labelledby="tab-single" tabindex="0">
+        <form id="single-form" novalidate>
+          <div class="grid">
+            <div class="field">
+              <label for="s-donor">Donor name <span class="req" aria-hidden="true">*</span></label>
+              <input id="s-donor" name="donor_name" type="text" required>
+            </div>
+            <div class="field">
+              <label for="s-email">Donor email <span class="opt">(optional)</span></label>
+              <input id="s-email" name="donor_email" type="email">
+            </div>
+            <div class="field span-2">
+              <label for="s-address">Donor mailing address <span class="opt">(optional)</span></label>
+              <textarea id="s-address" name="donor_address" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="s-date">Donation date <span class="req" aria-hidden="true">*</span></label>
+              <input id="s-date" name="donation_date" type="date" required>
+            </div>
+            <fieldset class="field">
+              <legend>Gift type</legend>
+              <label class="choice"><input type="radio" name="gift_type" value="cash" checked> Cash, check, or card</label>
+              <label class="choice"><input type="radio" name="gift_type" value="noncash"> Non-cash goods or property</label>
+            </fieldset>
+            <div class="field" id="cash-fields">
+              <label for="s-method">Received by</label>
+              <select id="s-method" name="method">
+                <option value="cash">Cash</option>
+                <option value="check" selected>Check</option>
+                <option value="card">Card</option>
+                <option value="bank transfer">Bank transfer</option>
+                <option value="online">Online payment</option>
+                <option value="payroll">Payroll deduction</option>
+              </select>
+            </div>
+            <div class="field" id="amount-field">
+              <label for="s-amount">Amount (USD) <span class="req" aria-hidden="true">*</span></label>
+              <input id="s-amount" name="amount" type="text" inputmode="decimal" placeholder="250.00">
+            </div>
+            <div class="field span-2" id="desc-field" hidden>
+              <label for="s-description">Description of donated property <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="s-description" name="description" rows="2" placeholder="Example: two boxes of canned food and four winter coats" aria-describedby="desc-hint"></textarea>
+              <p class="hint" id="desc-hint">Describe the items. Do not include a dollar value; the donor determines the value of donated property.</p>
+            </div>
+            <div class="field">
+              <label for="s-benefit-desc">Goods or services given in return <span class="opt">(optional)</span></label>
+              <input id="s-benefit-desc" name="goods_services_description" type="text" placeholder="Example: two banquet dinners">
+            </div>
+            <div class="field">
+              <label for="s-benefit-fmv">Fair market value of those goods or services <span class="opt">(optional)</span></label>
+              <input id="s-benefit-fmv" name="goods_services_fmv" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="fmv-hint">
+              <p class="hint" id="fmv-hint">Leave blank if the donor received nothing in return.</p>
+            </div>
+            <div class="field span-2">
+              <label class="choice"><input type="checkbox" id="s-religious" name="intangible_religious_benefits" value="yes"> The only benefits provided were intangible religious benefits</label>
+            </div>
+            <div class="field">
+              <label for="s-receipt">Receipt number <span class="opt">(optional)</span></label>
+              <input id="s-receipt" name="receipt_number" type="text" aria-describedby="receipt-hint">
+              <p class="hint" id="receipt-hint">Leave blank to number it automatically.</p>
+            </div>
+            <div class="field">
+              <label for="s-issued">Receipt issue date</label>
+              <input id="s-issued" name="issued_date" type="date">
+            </div>
+            <div class="field">
+              <label for="s-fund">Fund or designation <span class="opt">(optional)</span></label>
+              <input id="s-fund" name="fund" type="text" placeholder="Building fund">
+            </div>
+            <div class="field">
+              <label for="s-memo">Memo <span class="opt">(optional)</span></label>
+              <input id="s-memo" name="memo" type="text">
+            </div>
+          </div>
+          <div id="single-errors" class="alert alert-error" role="alert" hidden></div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Generate receipt</button>
+            <button type="reset" class="btn btn-quiet">Clear form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Batch -->
+      <div role="tabpanel" id="panel-batch" aria-labelledby="tab-batch" tabindex="0" hidden>
+        <div class="batch-tools">
+          <div class="field">
+            <label for="csv-file">Upload a CSV file</label>
+            <input id="csv-file" type="file" accept=".csv,text/csv,text/plain">
+          </div>
+          <div class="batch-links">
+            <button type="button" class="btn btn-secondary" id="load-sample">Load sample CSV</button>
+            <a class="btn btn-quiet" href="sample-donations.csv" download>Download sample-donations.csv</a>
+          </div>
+        </div>
+        <div class="field">
+          <label for="csv-text">Or paste CSV text</label>
+          <textarea id="csv-text" rows="6" spellcheck="false" aria-describedby="csv-columns"></textarea>
+        </div>
+        <details class="columns">
+          <summary id="csv-columns">CSV column reference</summary>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead><tr><th scope="col">Column</th><th scope="col">Required</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td><code>donor_name</code></td><td>Yes</td><td>Donor's full name. Quote names that contain commas.</td></tr>
+                <tr><td><code>donation_date</code></td><td>Yes</td><td>YYYY-MM-DD or MM/DD/YYYY.</td></tr>
+                <tr><td><code>gift_type</code></td><td>No</td><td><code>cash</code>, <code>check</code>, <code>card</code>, or <code>noncash</code>. Blank means cash unless only a description is given.</td></tr>
+                <tr><td><code>amount</code></td><td>For cash gifts</td><td>Dollars, for example 250 or 1,250.00.</td></tr>
+                <tr><td><code>description</code></td><td>For non-cash gifts</td><td>What was donated. Any amount on a non-cash row is ignored.</td></tr>
+                <tr><td><code>donor_email</code></td><td>No</td><td>Also used to tell apart donors who share a name in year-end summaries.</td></tr>
+                <tr><td><code>donor_address</code></td><td>No</td><td>Mailing address.</td></tr>
+                <tr><td><code>goods_services_description</code></td><td>No</td><td>What the donor received in return, such as a banquet dinner.</td></tr>
+                <tr><td><code>goods_services_fmv</code></td><td>No</td><td>Good faith estimate of the fair market value of what was given in return.</td></tr>
+                <tr><td><code>intangible_religious_benefits</code></td><td>No</td><td><code>yes</code> if the only benefits were intangible religious benefits.</td></tr>
+                <tr><td><code>receipt_number</code></td><td>No</td><td>Leave blank to number automatically.</td></tr>
+                <tr><td><code>fund</code></td><td>No</td><td>Fund, designation, or campaign.</td></tr>
+                <tr><td><code>memo</code></td><td>No</td><td>Internal note printed on the receipt.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="preview-csv">Check rows</button>
+        </div>
+
+        <div id="batch-messages" aria-live="polite"></div>
+
+        <div id="preview-wrap" hidden>
+          <h3 id="preview-heading">Row preview</h3>
+          <div class="table-scroll">
+            <table class="preview-table" aria-describedby="preview-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Row</th>
+                  <th scope="col">Donor</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Gift</th>
+                  <th scope="col">Amount or description</th>
+                  <th scope="col">In return</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <fieldset class="output-choice">
+          <legend>Receipts to create</legend>
+          <label class="choice"><input type="radio" name="batch_output" value="individual" checked> One receipt per donation</label>
+          <label class="choice"><input type="radio" name="batch_output" value="summary"> Consolidated year-end summary per donor</label>
+        </fieldset>
+        <div class="field issued-field">
+          <label for="b-issued">Receipt issue date</label>
+          <input id="b-issued" type="date">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="generate-batch">Generate receipts</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Output -->
+    <section class="panel output-panel" aria-labelledby="output-heading">
+      <div class="panel-head no-print">
+        <h2 id="output-heading"><span class="step" aria-hidden="true">3</span> Receipts</h2>
+        <p class="panel-meta" id="output-count"></p>
+      </div>
+      <div class="actions no-print" id="output-actions" hidden>
+        <button type="button" class="btn btn-primary" id="print-btn">Print / Save as PDF</button>
+        <button type="button" class="btn btn-secondary" id="export-log">Export receipt log (CSV)</button>
+        <button type="button" class="btn btn-quiet" id="clear-output">Clear receipts</button>
+      </div>
+      <p class="status no-print" id="output-status" role="status" aria-live="polite"></p>
+      <div id="receipts">
+        <div class="empty no-print" id="empty-state">
+          <p><strong>No receipts yet.</strong></p>
+          <p>Fill in a single receipt, or open <em>CSV batch import</em> and choose <em>Load sample CSV</em> to see how it works.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel notes no-print" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">About the wording on these receipts</h2>
+      <ul>
+        <li>Every receipt states whether goods or services were provided in return. When they were, it shows the total payment, the good faith estimate of their value, and the deductible portion.</li>
+        <li>Gifts of $250 or more, and all non-cash gifts, carry written acknowledgment wording. Non-cash gifts are described without a dollar value.</li>
+        <li>Separate gifts are not added together to reach $250, so a year-end summary lists each gift with its own date and amount.</li>
+      </ul>
+      <p class="disclaimer-note">For recordkeeping convenience; consult a qualified tax advisor for complex gifts. This tool is not tax or legal advice. For background, see <a href="https://coreymcd37.github.io/philanthropy/guides/keeping-records-for-tax-deductible-giving.html">Keeping records for tax-deductible giving</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      <p>Donation Receipt Generator is free and open source under the MIT License. <a href="https://github.com/coreymcd37/donation-receipt-generator">Source on GitHub</a>. Built by <a href="https://coreymcdaniel.com">Corey McDaniel</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/sample.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/receipts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
