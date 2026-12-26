@@ -56,6 +56,7 @@
   // ---------- organization ----------
 
   var orgForm = $("org-form");
+  var orgLogo = ""; // logo as a data URL
   var orgFields = ["name", "ein", "status", "address", "email", "phone", "signer", "signerTitle", "prefix"];
 
   function readOrg() {
@@ -65,10 +66,12 @@
       org[f] = input ? String(input.value || "").trim() : "";
     });
     if (!org.prefix) org.prefix = "R";
+    org.logo = orgLogo;
     return org;
   }
 
   function writeOrg(org) {
+    orgLogo = org.logo || "";
     orgFields.forEach(function (f) {
       var input = orgForm.elements[f];
       if (input && org[f] !== undefined && org[f] !== null) input.value = org[f];
@@ -91,6 +94,41 @@
       return false;
     }
   }
+
+  function showLogoMessage(text) {
+    $("org-logo-error").textContent = text;
+    $("org-logo-error").hidden = !text;
+  }
+
+  // Read the chosen image, shrink it to fit within 600px, and save it.
+  $("org-logo").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    showLogoMessage("");
+    if (!/^image\/(png|jpeg|svg\+xml)$/.test(file.type)) {
+      showLogoMessage("Please choose a PNG, JPG, or SVG image.");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () { showLogoMessage("The logo could not be read."); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { showLogoMessage("The logo could not be read."); };
+      img.onload = function () {
+        var width = img.width || 300;
+        var height = img.height || 300;
+        var scale = Math.min(1, 600 / width, 600 / height);
+        var canvas = el("canvas");
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        orgLogo = canvas.toDataURL("image/png");
+        if (!saveOrg()) showLogoMessage("The logo could not be saved. It will be used for this visit only.");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 
   function updateOrgSummary() {
     var org = readOrg();
@@ -127,6 +165,8 @@
   $("clear-org").addEventListener("click", function () {
     try { localStorage.removeItem(ORG_KEY); } catch (e) { /* ignore */ }
     orgForm.reset();
+    orgLogo = "";
+    showLogoMessage("");
     orgFields.forEach(function (f) {
       if (f !== "status" && f !== "prefix") orgForm.elements[f].value = "";
     });
@@ -405,6 +445,8 @@
 
     var orgBlock = el("div", { class: "receipt-org" }, [el("p", { class: "receipt-org-name", text: org.name || "" })]);
     orgLines(org).forEach(function (line) { orgBlock.appendChild(el("p", { text: line })); });
+    // Empty alt: the organization name is printed right beside the logo.
+    if (org.logo) orgBlock.insertBefore(el("img", { class: "receipt-logo", src: org.logo, alt: "" }), orgBlock.firstChild);
 
     var meta = el("div", { class: "receipt-meta" }, [
       el("p", { class: "label", text: r.type === "summary" ? "Summary number" : "Receipt number" }),

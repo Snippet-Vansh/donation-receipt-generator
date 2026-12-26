@@ -46,6 +46,12 @@
               <input id="org-name" name="name" type="text" autocomplete="organization" required aria-describedby="org-name-error">
               <p class="error-text" id="org-name-error" hidden></p>
             </div>
+            <div class="field span-2">
+              <label for="org-logo">Logo <span class="opt">(optional)</span></label>
+              <input id="org-logo" type="file" accept="image/png,image/jpeg,image/svg+xml" aria-describedby="org-logo-hint">
+              <p class="hint" id="org-logo-hint">PNG, JPG, or SVG. Saved only in this browser.</p>
+              <p class="error-text" id="org-logo-error" role="alert" hidden></p>
+            </div>
             <div class="field">
               <label for="org-ein">EIN <span class="opt">(optional)</span></label>
               <input id="org-ein" name="ein" type="text" inputmode="numeric" placeholder="12-3456789" aria-describedby="org-ein-hint">
