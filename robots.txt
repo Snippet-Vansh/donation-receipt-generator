@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coreymcd37.github.io/donation-receipt-generator/sitemap.xml

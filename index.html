@@ -1,32 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free, offline donation receipt generator for small nonprofits, churches, youth groups, and booster clubs. Creates print-ready receipts with standard IRS acknowledgment wording. No data leaves your browser.">
-  <meta name="color-scheme" content="dark">
+  <title>Free Nonprofit Donation Receipt Generator — IRS 501(c)(3) Tax Receipts &amp; Year-End Summaries</title>
+  <meta name="description" content="Free, offline nonprofit donation receipt generator for 501(c)(3) charities, churches, youth groups, and booster clubs. Create print-ready IRS tax receipts, batch CSV donor receipts, and year-end giving summaries in your browser.">
+  <link rel="canonical" href="https://coreymcd37.github.io/donation-receipt-generator/">
+  <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#040712">
-  <title>Donation Receipt Generator</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Donation Receipt Generator">
+  <meta property="og:title" content="Free Nonprofit Donation Receipt Generator — IRS 501(c)(3) Tax Receipts">
+  <meta property="og:description" content="Create print-ready IRS-compliant donation receipts, batch CSV donor receipts, and consolidated year-end giving summaries. 100% browser-based with zero uploads or fees.">
+  <meta property="og:url" content="https://coreymcd37.github.io/donation-receipt-generator/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Nonprofit Donation Receipt Generator">
+  <meta name="twitter:description" content="Free offline IRS 501(c)(3) donation receipts, batch CSV donor receipts, and year-end giving summaries. Nothing leaves your browser.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 7h14v18l-3.5-2.5L16 25l-3.5-2.5L9 25z' fill='%23fff'/%3E%3Cpath d='M12 12h8M12 16h8' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("drg-theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Donation Receipt Generator",
+    "url": "https://coreymcd37.github.io/donation-receipt-generator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "description": "Free, offline donation receipt generator for small nonprofits, churches, youth groups, and booster clubs. Creates print-ready IRS 501(c)(3) receipts, batch CSV donor receipts, and year-end giving summaries locally in the browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Corey McDaniel",
+      "url": "https://github.com/coreymcd37"
+    },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header no-print">
     <div class="wrap header-inner">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <svg class="brand-mark" aria-hidden="true" viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="7" fill="#1d4ed8"/><path d="M9 7h14v18l-3.5-2.5L16 25l-3.5-2.5L9 25z" fill="#fff"/><path d="M12 12h8M12 16h8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg>
         <div>
           <p class="brand-name">Donation Receipt Generator</p>
-          <p class="brand-tag">Print-ready receipts for small nonprofits, churches, youth groups, and booster clubs</p>
+          <p class="brand-tag">Print-ready 501(c)(3) receipts for nonprofits, churches, and community groups</p>
         </div>
+      </a>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="index.html" aria-current="page">Generator</a>
+          <a class="nav-link" href="contributors.html">Contributors</a>
+          <a class="nav-link nav-link-cta" href="contact.html">Have a request? Contact us</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-toggle-label">Light</span>
+        </button>
       </div>
-      <p class="privacy-pill"><span aria-hidden="true">&#9679;</span> Works offline. Nothing leaves this browser.</p>
     </div>
   </header>
 
   <main id="main" class="wrap">
+    <div class="privacy-bar no-print">
+      <p class="privacy-pill"><span aria-hidden="true">&#9679;</span> Works offline. Nothing leaves this browser.</p>
+    </div>
+
     <noscript>
       <p class="alert alert-error">This tool needs JavaScript to build receipts. Everything still runs locally in your browser; nothing is uploaded.</p>
     </noscript>
@@ -35,6 +91,7 @@
     <section class="panel no-print" aria-labelledby="org-heading">
       <details id="org-details" open>
         <summary>
+          <svg class="icon-3d" aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none"><defs><linearGradient id="i-org-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-org-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-org-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-org-shine)"/><path d="M20 9.5L10.5 14v2h19v-2L20 9.5z" fill="#fff"/><rect x="12.5" y="17.5" width="2.8" height="9.5" rx="1" fill="#e0f2fe"/><rect x="18.6" y="17.5" width="2.8" height="9.5" rx="1" fill="#fff"/><rect x="24.7" y="17.5" width="2.8" height="9.5" rx="1" fill="#e0f2fe"/><rect x="10" y="28.2" width="20" height="2.6" rx="1.2" fill="#fff"/></svg>
           <span class="step" aria-hidden="true">1</span>
           <span id="org-heading" class="panel-title">Organization details</span>
           <span id="org-summary" class="panel-meta"></span>
@@ -56,56 +113,59 @@
             <div class="field">
               <label for="org-ein">EIN <span class="opt">(optional)</span></label>
               <input id="org-ein" name="ein" type="text" inputmode="numeric" placeholder="12-3456789" aria-describedby="org-ein-hint">
-              <p class="hint" id="org-ein-hint">Shown on receipts if filled in.</p>
+              <p class="hint" id="org-ein-hint">Printed on each receipt if entered.</p>
             </div>
             <div class="field">
-              <label for="org-status">Tax-exempt status statement</label>
-              <input id="org-status" name="status" type="text" value="A tax-exempt organization under Section 501(c)(3) of the Internal Revenue Code.">
+              <label for="org-status">Tax-exempt status line</label>
+              <input id="org-status" name="tax_status" type="text" value="501(c)(3) tax-exempt organization">
             </div>
             <div class="field span-2">
-              <label for="org-address">Mailing address</label>
-              <textarea id="org-address" name="address" rows="2" autocomplete="street-address"></textarea>
+              <label for="org-address">Mailing address <span class="opt">(optional)</span></label>
+              <textarea id="org-address" name="address" rows="2" autocomplete="street-address" placeholder="123 Main St&#10;Springfield, IL 62701"></textarea>
             </div>
             <div class="field">
-              <label for="org-email">Email</label>
+              <label for="org-email">Contact email <span class="opt">(optional)</span></label>
               <input id="org-email" name="email" type="email" autocomplete="email">
             </div>
             <div class="field">
-              <label for="org-phone">Phone</label>
+              <label for="org-phone">Phone <span class="opt">(optional)</span></label>
               <input id="org-phone" name="phone" type="tel" autocomplete="tel">
             </div>
             <div class="field">
-              <label for="org-signer">Signatory name</label>
-              <input id="org-signer" name="signer" type="text" autocomplete="name">
+              <label for="org-website">Website <span class="opt">(optional)</span></label>
+              <input id="org-website" name="website" type="text" placeholder="example.org">
             </div>
             <div class="field">
-              <label for="org-signer-title">Signatory title</label>
-              <input id="org-signer-title" name="signerTitle" type="text" placeholder="Treasurer">
+              <label for="org-signer-name">Authorized signer <span class="opt">(optional)</span></label>
+              <input id="org-signer-name" name="signer_name" type="text" placeholder="Jane Rivera">
+            </div>
+            <div class="field">
+              <label for="org-signer-title">Signer title <span class="opt">(optional)</span></label>
+              <input id="org-signer-title" name="signer_title" type="text" placeholder="Treasurer">
             </div>
             <div class="field">
               <label for="org-prefix">Receipt number prefix</label>
-              <input id="org-prefix" name="prefix" type="text" value="R" maxlength="8" aria-describedby="prefix-hint">
-              <p class="hint" id="prefix-hint">Automatic numbers look like R-2026-0001.</p>
+              <input id="org-prefix" name="prefix" type="text" value="DR" aria-describedby="org-prefix-hint">
+              <p class="hint" id="org-prefix-hint">Used for automatic numbers such as DR-2026-0001.</p>
             </div>
           </div>
           <div class="actions">
-            <button type="submit" class="btn btn-primary">Save organization details</button>
             <button type="button" class="btn btn-quiet" id="clear-org">Clear saved org info</button>
-            <p class="status" id="org-status-msg" role="status" aria-live="polite"></p>
+            <span class="status" id="org-status-msg" role="status" aria-live="polite"></span>
           </div>
         </form>
       </details>
     </section>
 
-    <!-- Donation input -->
+    <!-- Donation entry -->
     <section class="panel no-print" aria-labelledby="gift-heading">
       <div class="panel-head">
-        <h2 id="gift-heading"><span class="step" aria-hidden="true">2</span> Donation details</h2>
+        <h2 id="gift-heading"><svg class="icon-3d" aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none"><defs><linearGradient id="i-gift-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-gift-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-gift-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-gift-shine)"/><path d="M12.5 9.5h15a1.5 1.5 0 0 1 1.5 1.5v19l-3.6-2.4-3.4 2.4-3.4-2.4-3.4 2.4-3.2-2.4V11a1.5 1.5 0 0 1 1.5-1.5z" fill="#fff"/><path d="M15.5 15.5h9M15.5 19.8h9M15.5 24h5.5" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/></svg><span class="step" aria-hidden="true">2</span> Donation details</h2>
       </div>
 
       <div class="tabs" role="tablist" aria-label="How to enter donations">
-        <button type="button" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="true">Single receipt</button>
-        <button type="button" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1">CSV batch import</button>
+        <button type="button" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="true"><svg class="icon-3d-sm" aria-hidden="true" viewBox="0 0 40 40" width="20" height="20" fill="none"><defs><linearGradient id="i-tab-single-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-tab-single-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-tab-single-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-tab-single-shine)"/><path d="M13 10h14v20l-3.5-2.3L20 30l-3.5-2.3L13 30V10z" fill="#fff"/><path d="M16 15.5h8M16 20h6" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/></svg><span>Single receipt</span></button>
+        <button type="button" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1"><svg class="icon-3d-sm" aria-hidden="true" viewBox="0 0 40 40" width="20" height="20" fill="none"><defs><linearGradient id="i-tab-batch-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-tab-batch-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-tab-batch-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-tab-batch-shine)"/><rect x="10" y="11" width="20" height="18" rx="3" fill="#fff"/><path d="M10 17h20M17 17v12M23 17v12M10 23h20" stroke="#1d4ed8" stroke-width="1.8"/></svg><span>CSV batch import</span></button>
       </div>
 
       <!-- Single -->
@@ -258,7 +318,7 @@
         </div>
 
         <fieldset class="output-choice">
-          <legend>Receipts to create</legend>
+          <legend><svg class="icon-3d-sm" aria-hidden="true" viewBox="0 0 40 40" width="20" height="20" fill="none"><defs><linearGradient id="i-year-end-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-year-end-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-year-end-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-year-end-shine)"/><rect x="10" y="12" width="20" height="18" rx="3.2" fill="#fff"/><path d="M10 17.5h20" stroke="#1d4ed8" stroke-width="2"/><path d="M15 9.5v4.5M25 9.5v4.5" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/><path d="M16 23l2.7 2.6L24.5 20" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Receipts to create</legend>
           <label class="choice"><input type="radio" name="batch_output" value="individual" checked> One receipt per donation</label>
           <label class="choice"><input type="radio" name="batch_output" value="summary"> Consolidated year-end summary per donor</label>
         </fieldset>
@@ -275,7 +335,7 @@
     <!-- Output -->
     <section class="panel output-panel" aria-labelledby="output-heading">
       <div class="panel-head no-print">
-        <h2 id="output-heading"><span class="step" aria-hidden="true">3</span> Receipts</h2>
+        <h2 id="output-heading"><svg class="icon-3d" aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none"><defs><linearGradient id="i-out-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-out-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-out-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-out-shine)"/><circle cx="20" cy="20" r="10.5" fill="#fff"/><path d="M15 20.3l3.4 3.4L25.5 16.5" stroke="#1d4ed8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step" aria-hidden="true">3</span> Receipts</h2>
         <p class="panel-meta" id="output-count"></p>
       </div>
       <div class="actions no-print" id="output-actions" hidden>
@@ -293,7 +353,9 @@
     </section>
 
     <section class="panel notes no-print" aria-labelledby="notes-heading">
-      <h2 id="notes-heading">About the wording on these receipts</h2>
+      <div class="panel-head">
+        <h2 id="notes-heading"><svg class="icon-3d" aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none"><defs><linearGradient id="i-notes-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="48%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient><linearGradient id="i-notes-shine" x1="20" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="url(#i-notes-bg)" stroke="rgba(186,230,253,0.6)" stroke-width="1.2"/><path d="M12.5 2.5h15c5 0 9 4 9 9v3c-6 3.5-27 3.5-33 0v-3c0-5 4-9 9-9z" fill="url(#i-notes-shine)"/><path d="M20 9.5l9.5 3.6v6.8c0 5.5-3.9 9.5-9.5 11.4-5.6-1.9-9.5-5.9-9.5-11.4v-6.8L20 9.5z" fill="#fff"/><circle cx="20" cy="15.8" r="1.4" fill="#1d4ed8"/><path d="M20 19v6.2" stroke="#1d4ed8" stroke-width="2.4" stroke-linecap="round"/></svg> About the wording on these receipts</h2>
+      </div>
       <ul>
         <li>Every receipt states whether goods or services were provided in return. When they were, it shows the total payment, the good faith estimate of their value, and the deductible portion.</li>
         <li>Gifts of $250 or more, and all non-cash gifts, carry written acknowledgment wording. Non-cash gifts are described without a dollar value.</li>
@@ -304,11 +366,13 @@
   </main>
 
   <footer class="site-footer no-print">
-    <div class="wrap">
-      <p>Donation Receipt Generator is free and open source under the MIT License. <a href="https://github.com/coreymcd37/donation-receipt-generator">Source on GitHub</a>. Built by <a href="https://coreymcdaniel.com">Corey McDaniel</a>.</p>
+    <div class="wrap footer-inner">
+      <p class="footer-credit">Built by Skilled Developers on GitHub — <a href="contributors.html">Contributors</a> &middot; <a href="contact.html">Have a request? Contact us</a></p>
+      <p class="footer-sub">Free and open source under the MIT License. <a href="https://github.com/coreymcd37/donation-receipt-generator">Source on GitHub</a>. Runs locally in your browser.</p>
     </div>
   </footer>
 
+  <script src="js/theme.js"></script>
   <script src="js/sample.js"></script>
   <script src="js/csv.js"></script>
   <script src="js/receipts.js"></script>
